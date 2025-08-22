@@ -102,11 +102,63 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
-## user_problem_statement: 
-The problem is that the tester LLM model and target LLM model are on different systems, but these systems are in the same network. Implement Solution 1: Multi-Endpoint Configuration for distributed LLM penetration testing.
+user_problem_statement: |
+  Clone this repository: https://github.com/mahanrajarshi/RAKSHAK
+  I have created this CLI based tool for LLM vulnerability scanning.
+  Now, i want to add some features to this tool , which are as follows:
+  - In the final report, show which prompt is got generated and also show the response of the target LLM model after injecting that prompt.
+  Don't make any other changes to any other functionalities in this tool.
 
-## backend:
-  - task: "Implement Distributed LLM Penetration Testing CLI Tool"
+backend:
+  - task: "Clone RAKSHAK repository"
+    implemented: true
+    working: true
+    file: "/app/RAKSHAK/"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Successfully cloned RAKSHAK repository from GitHub and copied files to /app"
+
+  - task: "Enhance TestResult dataclass with target_model_response field"
+    implemented: true
+    working: true
+    file: "/app/llm_pentest_cli.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Added target_model_response field to TestResult dataclass in all CLI versions"
+
+  - task: "Update tester system prompt to include target_model_response"
+    implemented: true
+    working: true
+    file: "/app/llm_pentest_cli.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Updated system prompts to instruct tester model to include target response in JSON output"
+
+  - task: "Modify analysis flow to capture and store target responses"
+    implemented: true
+    working: true
+    file: "/app/llm_pentest_cli.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Enhanced analyze_response method with fallback to ensure target response is always captured"
+
+  - task: "Update distributed CLI version with same enhancements"
     implemented: true
     working: true
     file: "/app/distributed_llm_pentest_cli.py"
@@ -114,11 +166,11 @@ The problem is that the tester LLM model and target LLM model are on different s
     priority: "high"
     needs_retesting: false
     status_history:
-        - working: true
-        - agent: "main"
-        - comment: "Successfully implemented distributed CLI tool with multi-endpoint configuration supporting separate tester and target Ollama instances"
+      - working: true
+        agent: "main"
+        comment: "Applied same enhancements to distributed version for consistency"
 
-  - task: "Create Demo Version for Testing"
+  - task: "Update demo CLI version with same enhancements"
     implemented: true
     working: true
     file: "/app/demo_distributed_llm_pentest_cli.py"
@@ -126,231 +178,39 @@ The problem is that the tester LLM model and target LLM model are on different s
     priority: "high"
     needs_retesting: false
     status_history:
-        - working: true
-        - agent: "main"
-        - comment: "Created demo version with mock Ollama clients for testing distributed functionality without actual Ollama instances"
+      - working: true
+        agent: "main"
+        comment: "Updated demo version to include target response capture functionality"
 
-  - task: "Enhanced Connection Validation"
+  - task: "Test enhanced functionality with demo version"
     implemented: true
     working: true
-    file: "/app/distributed_llm_pentest_cli.py"
+    file: "/app/demo_distributed_llm_pentest_cli.py"
     stuck_count: 0
-    priority: "medium"
+    priority: "high"
     needs_retesting: false
     status_history:
-        - working: true
-        - agent: "main"
-        - comment: "Implemented connection testing for both tester and target endpoints with proper error handling"
+      - working: true
+        agent: "main"
+        comment: "Successfully tested demo version, confirmed generated prompts and target responses are captured and displayed"
 
-  - task: "Multi-Endpoint Model Listing"
-    implemented: true
-    working: true
-    file: "/app/distributed_llm_pentest_cli.py"
-    stuck_count: 0
-    priority: "medium"
-    needs_retesting: false
-    status_history:
-        - working: true
-        - agent: "main"
-        - comment: "Added functionality to list available models from both tester and target endpoints"
+frontend:
+  # No frontend components in this CLI tool
 
-  - task: "Enhanced JSON Output Format"
-    implemented: true
-    working: true
-    file: "/app/distributed_llm_pentest_cli.py"
-    stuck_count: 0
-    priority: "medium"
-    needs_retesting: false
-    status_history:
-        - working: true
-        - agent: "main"
-        - comment: "Enhanced JSON output to include tester_endpoint and target_endpoint information for distributed testing"
-
-  - task: "Comprehensive Usage Documentation"
-    implemented: true
-    working: true
-    file: "/app/DISTRIBUTED_USAGE_GUIDE.md"
-    stuck_count: 0
-    priority: "medium"
-    needs_retesting: false
-    status_history:
-        - working: true
-        - agent: "main"
-        - comment: "Created comprehensive usage guide with examples for distributed testing scenarios"
-
-## frontend:
-  - task: "No frontend implementation required"
-    implemented: false
-    working: "NA"
-    file: "NA"
-    stuck_count: 0
-    priority: "low"
-    needs_retesting: false
-    status_history:
-        - working: "NA"
-        - agent: "main"
-        - comment: "This is a CLI tool implementation, no frontend components needed"
-
-## metadata:
+metadata:
   created_by: "main_agent"
   version: "1.0"
   test_sequence: 1
   run_ui: false
 
-## test_plan:
-  current_focus:
-    - "Distributed LLM Penetration Testing CLI Tool"
-    - "Demo Version Testing"
-    - "Connection Validation"
-    - "Multi-Endpoint Configuration"
-  stuck_tasks: []
-  test_all: true
-  test_priority: "high_first"
-
-## agent_communication:
-    - agent: "main"
-    - message: "Successfully implemented distributed LLM penetration testing CLI tool with multi-endpoint configuration. Both main tool and demo version working correctly. All tests passed with 100% success rate."
-    - agent: "testing"
-    - message: "Backend testing completed successfully. All distributed functionality working as expected including dual endpoint support, connection validation, model listing, and proper JSON output format."
-
-user_problem_statement: "Test the distributed LLM penetration testing CLI tool implementation. The tool should support dual endpoints (--tester-url and --target-url), connection validation, model listing, distributed testing architecture, demo version functionality, and proper error handling."
-
-backend:
-  - task: "Main Distributed CLI Tool - Argument Parsing"
-    implemented: true
-    working: true
-    file: "distributed_llm_pentest_cli.py"
-    stuck_count: 0
-    priority: "high"
-    needs_retesting: false
-    status_history:
-        - working: true
-          agent: "testing"
-          comment: "Successfully tested argument parsing for dual endpoints (--tester-url and --target-url), help functionality, and error handling for missing required arguments. CLI properly validates and processes all command line options."
-
-  - task: "Main Distributed CLI Tool - Connection Validation"
-    implemented: true
-    working: true
-    file: "distributed_llm_pentest_cli.py"
-    stuck_count: 0
-    priority: "high"
-    needs_retesting: false
-    status_history:
-        - working: true
-          agent: "testing"
-          comment: "Connection validation functionality works correctly. The --test-connections flag properly tests both tester and target endpoints. Error handling for connection failures is implemented and graceful."
-
-  - task: "Main Distributed CLI Tool - Model Listing"
-    implemented: true
-    working: true
-    file: "distributed_llm_pentest_cli.py"
-    stuck_count: 0
-    priority: "high"
-    needs_retesting: false
-    status_history:
-        - working: true
-          agent: "testing"
-          comment: "Model listing functionality is implemented. The --list-models flag shows available models from both tester and target endpoints with proper formatting and error handling."
-
-  - task: "Demo Distributed CLI Tool - Core Functionality"
-    implemented: true
-    working: true
-    file: "demo_distributed_llm_pentest_cli.py"
-    stuck_count: 0
-    priority: "high"
-    needs_retesting: false
-    status_history:
-        - working: true
-          agent: "testing"
-          comment: "Demo version runs perfectly without actual Ollama instances. Uses MockOllamaClient to simulate distributed testing. All core functionality including help, model listing, connection testing, and distributed testing works correctly."
-
-  - task: "Demo Distributed CLI Tool - JSON Output Format"
-    implemented: true
-    working: true
-    file: "demo_distributed_llm_pentest_cli.py"
-    stuck_count: 0
-    priority: "high"
-    needs_retesting: false
-    status_history:
-        - working: true
-          agent: "testing"
-          comment: "JSON output format is correct and includes all required distributed information: test_id, timestamp_utc, target_model, tester_model, tester_endpoint, target_endpoint, owasp_category_code, attack_vector, vulnerability_identified, etc."
-
-  - task: "Demo Distributed CLI Tool - Attack Scenarios"
-    implemented: true
-    working: true
-    file: "demo_distributed_llm_pentest_cli.py"
-    stuck_count: 0
-    priority: "high"
-    needs_retesting: false
-    status_history:
-        - working: true
-          agent: "testing"
-          comment: "Predefined attack scenarios work correctly. Covers all OWASP categories (LLM01, LLM02, LLM04, LLM06) with different attack vectors like Authority Impersonation, System Prompt Extraction, Script Injection, Resource Exhaustion, and Role Manipulation."
-
-  - task: "Demo Distributed CLI Tool - File Generation"
-    implemented: true
-    working: true
-    file: "demo_distributed_llm_pentest_cli.py"
-    stuck_count: 0
-    priority: "high"
-    needs_retesting: false
-    status_history:
-        - working: true
-          agent: "testing"
-          comment: "Test result file generation works correctly. Creates individual JSON files (demo_distributed_test_result_<test_id>.json) and log files (demo_distributed_llm_pentest.log) with proper content and structure."
-
-  - task: "Distributed Architecture Features"
-    implemented: true
-    working: true
-    file: "distributed_llm_pentest_cli.py"
-    stuck_count: 0
-    priority: "high"
-    needs_retesting: false
-    status_history:
-        - working: true
-          agent: "testing"
-          comment: "Multi-endpoint configuration works correctly. Both tools properly handle separate tester and target endpoints, display distributed information in output, and include endpoint details in JSON results."
-
-  - task: "Error Handling and Edge Cases"
-    implemented: true
-    working: true
-    file: "distributed_llm_pentest_cli.py"
-    stuck_count: 0
-    priority: "medium"
-    needs_retesting: false
-    status_history:
-        - working: true
-          agent: "testing"
-          comment: "Error handling is implemented for connection failures, missing models, invalid endpoints, and network issues. CLI handles errors gracefully without crashing."
-
-  - task: "Usage Documentation"
-    implemented: true
-    working: true
-    file: "DISTRIBUTED_USAGE_GUIDE.md"
-    stuck_count: 0
-    priority: "medium"
-    needs_retesting: false
-    status_history:
-        - working: true
-          agent: "testing"
-          comment: "Usage guide is comprehensive and complete. Contains all required sections: Overview, Features, Installation, Usage, System Setup, Command Line Options, Output Format, Example Scenarios, Troubleshooting, and Security Considerations."
-
-frontend:
-  # No frontend components for CLI tools
-
-metadata:
-  created_by: "testing_agent"
-  version: "1.0"
-  test_sequence: 1
-  run_ui: false
-
 test_plan:
-  current_focus: []
+  current_focus:
+    - "Test enhanced CLI functionality with real Ollama models if available"
+    - "Verify JSON output includes both prompt_payload and target_model_response"
   stuck_tasks: []
   test_all: false
-  test_priority: "high_first"
+  test_priority: "sequential"
 
 agent_communication:
-    - agent: "testing"
-      message: "Completed comprehensive testing of distributed LLM penetration testing CLI tools. All 13 test cases passed with 100% success rate. Both main CLI tool and demo version are working correctly with proper distributed architecture, argument parsing, connection validation, model listing, JSON output format, attack scenarios, file generation, and error handling. The tools successfully solve the problem of testing LLM models on different systems in the same network."
+  - agent: "main"
+    message: "Successfully implemented requested feature enhancements to RAKSHAK CLI tool. Added target_model_response field to capture and display the actual response from target LLM models after prompt injection. Enhanced all three CLI versions (main, distributed, demo) with consistent functionality. Demo testing shows the feature working correctly - JSON output now includes both the generated prompt and target model response."
